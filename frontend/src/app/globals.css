@@ -1,0 +1,273 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 导入调试样式 */
+@import url('./debugStyles.css');
+
+@import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap');
+
+:root {
+  --background: #F9F5E3;
+  --foreground: #222222;
+  --color-primary: #FF6B6B;
+  --color-primary-dark: #E84545;
+  --color-secondary: #4ECDC4;
+  --color-secondary-dark: #1A9B8B;
+  --color-accent: #FFD166;
+  --color-border: #222222;
+  --border-width: 2px;
+  --card-bg: #FFFFFF;
+}
+
+.dark {
+  --background: #2D2D2A;
+  --foreground: #F9F5E3;
+  --card-bg: #3D3D3A;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'Comic Neue', sans-serif;
+  background-image: 
+    radial-gradient(var(--color-accent) 1px, transparent 1px),
+    radial-gradient(var(--color-accent) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: 0 0, 20px 20px;
+  background-attachment: fixed;
+  position: relative;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* Interactive Doodle Particles */
+.doodle-particle {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  background: var(--color-accent);
+  border: 2px solid var(--color-border);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.6;
+  z-index: 0;
+  animation: float 20s infinite linear;
+}
+
+@keyframes float {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate(100px, 100px) rotate(360deg);
+  }
+}
+
+/* Updated Card Hover Effects */
+.doodle-card {
+  background-color: var(--card-bg);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: 16px;
+  box-shadow: 5px 5px 0px var(--color-border);
+  padding: 20px;
+  position: relative;
+  transition: all 0.3s ease;
+  z-index: 1;
+  transform: none;
+  margin-top: 20px;
+}
+
+.doodle-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 8px 8px 0px var(--color-border);
+  border-color: var(--color-primary);
+}
+
+/* Pool Card Hover Effect */
+.pool-card {
+  border: var(--border-width) solid var(--color-border);
+  border-radius: 12px;
+  padding: 16px;
+  background-color: white;
+  box-shadow: 3px 3px 0px var(--color-border);
+  transition: all 0.3s ease;
+  z-index: 1;
+  transform: none;
+}
+
+.pool-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 8px 8px 0px var(--color-border);
+  border-color: var(--color-secondary);
+}
+
+/* Grid Layout for Cards */
+.grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  align-items: start;
+}
+
+/* Container for Cards */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+h1, h2, h3, .doodle-title {
+  font-family: 'Permanent Marker', cursive;
+  letter-spacing: 0.5px;
+}
+
+/* 涂鸦风格按钮 */
+.btn {
+  padding: 0.75rem 1.5rem;
+  font-family: 'Permanent Marker', cursive;
+  font-size: 1rem;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: 8px;
+  box-shadow: 3px 3px 0px var(--color-border);
+  transition: all 0.2s ease;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  display: inline-block;
+  margin: 0.5rem;
+}
+
+.btn:active {
+  box-shadow: 0px 0px 0px var(--color-border);
+  transform: translate(3px, 3px);
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+.btn-secondary {
+  background-color: var(--color-secondary);
+  color: white;
+}
+
+.btn-accent {
+  background-color: var(--color-accent);
+  color: var(--color-border);
+}
+
+.btn-outline {
+  background-color: transparent;
+  border: var(--border-width) dashed var(--color-border);
+  color: var(--color-primary);
+}
+
+.btn-outline:hover {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+/* 涂鸦风格输入框 */
+.doodle-input {
+  border: var(--border-width) solid var(--color-border);
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  background-color: white;
+  box-shadow: 3px 3px 0px var(--color-border);
+  font-family: 'Comic Neue', sans-serif;
+  font-size: 1rem;
+  width: 100%;
+}
+
+/* 涂鸦风格选择器 */
+.doodle-select {
+  border: var(--border-width) solid var(--color-border);
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  background-color: white;
+  box-shadow: 3px 3px 0px var(--color-border);
+  font-family: 'Comic Neue', sans-serif;
+  font-size: 1rem;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23222222'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 20px;
+  padding-right: 40px;
+}
+
+/* 涂鸦风格标签页 */
+.tab-btn {
+  padding: 0.8rem 1.2rem;
+  font-family: 'Permanent Marker', cursive;
+  font-size: 1.1rem;
+  background-color: transparent;
+  border-bottom: 3px solid transparent;
+  color: var(--foreground);
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.tab-btn:hover {
+  color: var(--color-primary);
+}
+
+.tab-btn.active-tab {
+  color: var(--color-primary);
+  border-bottom: 3px solid var(--color-primary);
+}
+
+.badge {
+  background-color: var(--color-accent);
+  color: var(--color-border);
+  font-family: 'Permanent Marker', cursive;
+  font-size: 0.9rem;
+  padding: 0.2rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+}
+
+/* 代币输入容器 */
+.token-input-container {
+  margin-bottom: 1rem;
+}
+
+.token-input {
+  display: flex;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: 8px;
+  background-color: white;
+  overflow: hidden;
+  box-shadow: 3px 3px 0px var(--color-border);
+}
+
+.token-select {
+  flex: 0 0 auto;
+  border: none;
+  border-right: var(--border-width) solid var(--color-border);
+  background-color: var(--color-secondary-dark);
+  color: white;
+  padding: 0.6rem 1rem;
+  font-family: 'Comic Neue', sans-serif;
+  font-weight: bold;
+  appearance: none;
+}
+
+.token-amount {
+  flex: 1 1 auto;
+  border: none;
+  padding: 0.6rem 1rem;
+  font-size: 1.1rem;
+  text-align: right;
+}
+
+/* 涂鸦文本样式 */
+.doodle-text {
+  font-family: 'Permanent Marker', cursive;
+  color: var(--color-primary-dark);
+  text-shadow: 2px 2px 0px var(--color-border);
+}

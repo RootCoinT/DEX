@@ -1,0 +1,8 @@
+/* 调试样式，帮助处理HTML标签上可能的水合差异 */
+html[foxified],
+html[foxified=""] {
+  /* 确保不管是否有foxified属性，样式都一致 */
+  background: transparent;
+}
+
+/* 其他可能由浏览器扩展添加的属性也可以在这里处理 */ 
